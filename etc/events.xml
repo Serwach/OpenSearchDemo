@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+
+    <!--
+        Fires after Magento persists a search query to the catalogsearch_query table.
+        At this point the query object already has num_results populated, so we know
+        whether the customer found anything.
+
+        Event data:  $observer->getDataObject()  →  Magento\Search\Model\Query
+    -->
+    <event name="catalogsearch_query_save_after">
+        <observer name="serwach_opensearch_log_search"
+                  instance="Serwach\OpenSearchDemo\Observer\LogSearchQueryObserver"/>
+    </event>
+
+</config>

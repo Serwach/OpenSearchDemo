@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- Register all three CLI commands -->
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="serwachOpenSearchSetup"    xsi:type="object">Serwach\OpenSearchDemo\Console\Command\SetupIndexCommand</item>
+                <item name="serwachOpenSearchMisses"   xsi:type="object">Serwach\OpenSearchDemo\Console\Command\TopMissesCommand</item>
+                <item name="serwachOpenSearchSuggest"  xsi:type="object">Serwach\OpenSearchDemo\Console\Command\SuggestCommand</item>
+            </argument>
+        </arguments>
+    </type>
+
+</config>
